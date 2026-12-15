@@ -1,0 +1,29 @@
+name: Verify LeadMaxx
+on: [push, pull_request]
+jobs:
+  test:
+    env:
+      DB_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: lead
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+          POSTGRES_DB: lead
+        ports: ["55432:5432"]
+        options: --health-cmd "pg_isready -U lead" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/init.mjs && npm ci
+      - run: npm run generate && npm run db && npm run seed
+      - run: npm run check && npm run lint && npm test && npm run build
+      - run: npx playwright install --with-deps chromium && npm run e2e
+      - run: docker compose config --quiet
+      - run: node scripts/deployment-env.mjs qa.example.org && docker compose --env-file .env.deploy -f compose.release.yml config --quiet
+      - run: node scripts/static-check.mjs

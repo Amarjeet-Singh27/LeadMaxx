@@ -1,0 +1,46 @@
+{
+  "name": "leadmaxx",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "mcp-server"
+  ],
+  "type": "module",
+  "scripts": {
+    "db": "prisma migrate deploy --schema backend/prisma/schema.prisma",
+    "generate": "prisma generate --schema backend/prisma/schema.prisma",
+    "seed": "tsx backend/prisma/seed.ts",
+    "api": "tsx backend/src/server.ts",
+    "mcp": "tsx mcp-server/src/server.ts",
+    "dev": "vite frontend",
+    "check": "tsc --noEmit",
+    "lint": "eslint backend frontend/src mcp-server",
+    "build": "tsc && vite build frontend",
+    "test": "node scripts/audit.mjs unit",
+    "e2e": "node scripts/audit.mjs browser",
+    "unit": "vitest run backend mcp-server --no-file-parallelism",
+    "browser": "playwright test frontend/tests",
+    "auditqa": "npm test && npm run e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24",
+    "embedded-postgres": "latest",
+    "eslint": "^9",
+    "prettier": "^3",
+    "prisma": "6.19.0",
+    "tsx": "^4",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "^3.22.1",
+      "deepmerge-ts": "^8.0.0"
+    },
+    "uuid": "11.1.1",
+    "unzipper": "^0.12.5"
+  }
+}

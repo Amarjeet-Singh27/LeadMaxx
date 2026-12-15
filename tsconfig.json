@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"target":"ES2023","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","skipLibCheck":true,"esModuleInterop":true,"outDir":"dist"},"include":["backend/**/*.ts","frontend/**/*.tsx","frontend/**/*.ts","mcp-server/**/*.ts"]}

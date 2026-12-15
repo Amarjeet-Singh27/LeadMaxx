@@ -1,0 +1,83 @@
+# LeadMaxx · Astar Technologies update
+The organization was renamed on 15 December 2026. LeadMaxx remains the product name. The local migration verified SHA-256 digests over sorted record content excluding the tenant key. The transaction preserved 1,008 leads, 30 campaigns, 200 deals, 1,343 touches, 360 spend records and 220 existing audit events. A second run made no writes. New verification logins generated additional events. All four existing model versions were retained. The personalized CRO record and its password hash were preserved. The local demo CRO was added separately.
+
+## Accepted checks
+- Database update and post-update scan of nine active application tables passed.
+- Strict TypeScript, ESLint and production build passed. The existing large frontend chunk warning remains.
+- 24 backend and MCP tests and five browser journeys passed on isolated QA schemas. Evidence was refreshed under docs/screenshots and docs/mcp-verification.md.
+- The restarted app returned the new organization and correct role for cro@astar.test, ops@astar.test and mira@astar.test. Atlas AI, Nova AI and Echo AI each discovered ten tools and ran a linear attribution report. Spend ₹10,225,700, won revenue ₹36,767,000 and pipeline ₹21,026,000 matched the original demo.
+- All CSV and Excel templates carry the organization label. Contact companies retain their own identities. The MCP configuration keeps the same LeadMaxx client name, URL and token placeholder.
+- Deployment credentials are distinct private random values. See deployment.md for provisioning. They were excluded from the archive and have not been installed on a public host.
+- Branding scan scope covers application files, samples including workbook XML, documentation, generated builds and the submission ZIP. Git history, dependencies, local tools, logs and historical QA databases are outside this scope.
+
+## File inventory
+The following paths changed relative to the initial workspace. The two local environment files, generated builds and test-results are excluded from the submission. The previous hashed JavaScript bundle was replaced during the build.
+
+- Updated `.env`
+- Added `.env.evaluator`
+- Updated `LeadMaxx-submission.zip`
+- Updated `README.md`
+- Updated `backend/prisma/seed.ts`
+- Updated `backend/src/learning.ts`
+- Updated `backend/tests/access.test.ts`
+- Updated `backend/tests/audit.test.ts`
+- Updated `backend/tests/core.test.ts`
+- Updated `backend/tests/crm.test.ts`
+- Updated `backend/tests/finance-api.test.ts`
+- Updated `backend/tests/learning.test.ts`
+- Updated `dist/backend/prisma/seed.js`
+- Updated `dist/backend/src/learning.js`
+- Updated `dist/backend/tests/access.test.js`
+- Updated `dist/backend/tests/audit.test.js`
+- Updated `dist/backend/tests/core.test.js`
+- Updated `dist/backend/tests/crm.test.js`
+- Updated `dist/backend/tests/finance-api.test.js`
+- Updated `dist/backend/tests/learning.test.js`
+- Updated `dist/frontend/src/main.js`
+- Updated `dist/frontend/tests/audit.spec.js`
+- Updated `dist/frontend/tests/workflow.spec.js`
+- Updated `dist/mcp-server/src/app.js`
+- Updated `dist/mcp-server/tests/bridge.test.js`
+- Updated `docs/api-reference.md`
+- Added `docs/astar-update.md`
+- Updated `docs/crm-integration.md`
+- Updated `docs/demo-script.md`
+- Updated `docs/deployment.md`
+- Updated `docs/mcp-setup.md`
+- Updated `docs/mcp-verification.md`
+- Updated `docs/openapi.json`
+- Updated `docs/screenshots/detail.png`
+- Updated `docs/screenshots/leads.png`
+- Updated `docs/screenshots/learning.png`
+- Updated `docs/screenshots/mobile.png`
+- Updated `docs/screenshots/overview.png`
+- Updated `docs/screenshots/payback.png`
+- Updated `docs/screenshots/studio.png`
+- Updated `docs/screenshots/team.png`
+- Updated `docs/skill.md`
+- Added `frontend/dist/assets/index-C7UpQkRp.js`
+- Removed by build `frontend/dist/assets/index-sao5O9sv.js`
+- Updated `frontend/dist/index.html`
+- Updated `frontend/index.html`
+- Updated `frontend/src/main.tsx`
+- Updated `frontend/tests/audit.spec.ts`
+- Updated `frontend/tests/workflow.spec.ts`
+- Updated `mcp-server/src/app.ts`
+- Updated `mcp-server/tests/bridge.test.ts`
+- Updated `sample-data/README.md`
+- Updated `sample-data/deal-outcomes.csv`
+- Updated `sample-data/duplicate-leads.csv`
+- Updated `sample-data/google-campaigns.csv`
+- Updated `sample-data/invalid-leads.csv`
+- Updated `sample-data/linkedin-campaigns.csv`
+- Updated `sample-data/meta-campaigns.csv`
+- Updated `sample-data/offline-events.xlsx`
+- Updated `sample-data/offline-spend.xlsx`
+- Updated `sample-data/sample-leads.xlsx`
+- Updated `sample-data/website-leads.csv`
+- Updated `scripts/contracts.mjs`
+- Updated `scripts/deployment-env.mjs`
+- Updated `scripts/init.mjs`
+- Added `scripts/rename-demo.mjs`
+- Updated `scripts/samples.mjs`
+- Updated `test-results/overview.png`

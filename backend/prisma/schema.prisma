@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Org {
+  id        String     @id
+  actors    Actor[]
+  campaigns Campaign[]
+  leads     Lead[]
+  events    Event[]
+  versions  Version[]
+}
+
+model Actor {
+  id      String    @id @default(cuid())
+  org     String
+  tenant  Org       @relation(fields: [org], references: [id])
+  name    String
+  email   String?   @unique
+  role    String
+  hash    String    @unique
+  scopes  String[]
+  expires DateTime?
+  revoked Boolean   @default(false)
+  cost    Int       @default(0)
+  leads   Lead[]
+  events  Event[]
+
+  @@unique([org, id])
+}
+
+model Campaign {
+  id      String  @id @default(cuid())
+  org     String
+  tenant  Org     @relation(fields: [org], references: [id])
+  name    String
+  channel String
+  stage   String
+  kind    String
+  spend   Spend[]
+  touches Touch[]
+
+  @@unique([org, id])
+  @@unique([org, name])
+}
+
+model Spend {
+  org        String
+  campaignId String
+  campaign   Campaign @relation(fields: [org, campaignId], references: [org, id])
+  at         DateTime
+  amount     Int
+
+  @@id([org, campaignId, at])
+}
+
+model Lead {
+  id       String   @id @default(cuid())
+  org      String
+  tenant   Org      @relation(fields: [org], references: [id])
+  email    String
+  phone    String?
+  name     String
+  company  String
+  industry String
+  title    String
+  size     Int?
+  profile  String
+  status   String   @default("New")
+  ownerId  String?
+  owner    Actor?   @relation(fields: [org, ownerId], references: [org, id])
+  at       DateTime
+  score    Int      @default(0)
+  good     Boolean  @default(false)
+  reasons  Json     @default("{}")
+  crm      String?
+  touches  Touch[]
+  deals    Deal[]
+
+  @@unique([org, id])
+  @@unique([org, email])
+  @@unique([org, phone])
+  @@index([org, ownerId, at])
+}
+
+model Touch {
+  org        String
+  leadId     String
+  campaignId String
+  lead       Lead     @relation(fields: [org, leadId], references: [org, id])
+  campaign   Campaign @relation(fields: [org, campaignId], references: [org, id])
+  at         DateTime
+
+  @@id([org, leadId, campaignId, at])
+}
+
+model Deal {
+  id       String    @id @default(cuid())
+  org      String
+  leadId   String
+  lead     Lead      @relation(fields: [org, leadId], references: [org, id])
+  amount   Int
+  at       DateTime
+  closed   DateTime?
+  state    String
+  external String?
+
+  @@unique([org, external])
+  @@index([org, state])
+}
+
+model Event {
+  id      String   @id @default(cuid())
+  org     String
+  tenant  Org      @relation(fields: [org], references: [id])
+  actorId String?
+  actor   Actor?   @relation(fields: [org, actorId], references: [org, id])
+  type    String
+  data    Json
+  at      DateTime @default(now())
+
+  @@index([org, type, at])
+}
+
+model Version {
+  id       String   @id @default(cuid())
+  org      String
+  tenant   Org      @relation(fields: [org], references: [id])
+  at       DateTime @default(now())
+  settings Json
+  report   String
+
+  @@index([org, at])
+}

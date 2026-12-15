@@ -1,0 +1,75 @@
+name: leadmaxx
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lead
+      POSTGRES_DB: lead
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?generate .env.deploy}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U lead -d lead"]
+      interval: 5s
+      retries: 20
+  prepare:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    env_file: .env.deploy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://lead:${DB_PASSWORD}@db:5432/lead
+    command: sh -c "npm run db && npm run seed"
+    depends_on:
+      db: {condition: service_healthy}
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    restart: unless-stopped
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+    environment:
+      DATABASE_URL: postgresql://lead:${DB_PASSWORD}@db:5432/lead
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?missing}
+      AGENT_TOKEN_SECRET: ${AGENT_TOKEN_SECRET:?missing}
+      FRONTEND_URL: https://${DOMAIN:?missing}
+      PORT: 4100
+      TRUST_PROXY: 1
+      BIND_HOST: 0.0.0.0
+      CRM_MODE: simulation
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4100/health').then(r=>process.exit(+!r.ok))"]
+      interval: 5s
+      retries: 20
+  frontend:
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1/"]
+  mcp:
+    build: {context: ., dockerfile: mcp-server/Dockerfile}
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+    environment:
+      BIND_HOST: 0.0.0.0
+      API_URL: http://backend:4100/api/v1
+      MCP_PORT: 4101
+      MCP_ORIGIN: https://${DOMAIN}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4101/health').then(r=>process.exit(+!r.ok))"]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      frontend: {condition: service_healthy}
+      mcp: {condition: service_healthy}
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80","443:443"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro","certs:/data","config:/config"]
+volumes:
+  data:
+  certs:
+  config:

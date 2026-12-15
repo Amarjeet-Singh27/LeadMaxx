@@ -1,0 +1,1 @@
+{"mcpServers":{"leadmaxx":{"type":"http","url":"http://localhost:4101/mcp","headers":{"Authorization":"Bearer ${LEADMAXX_TOKEN}"}}}}

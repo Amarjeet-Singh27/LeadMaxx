@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="610" font-family="Arial" font-size="16" text-anchor="middle"><rect width="100%" height="100%" fill="#f3f6fa"/><text x="525" y="45" font-size="26" font-weight="bold" fill="#14283b">LeadMaxx  /  runtime architecture</text>
+<rect x="49" y="78" width="282" height="64" rx="10" fill="#14796d"/><text x="190" y="115" fill="white">Meta · Google · LinkedIn</text>
+<text x="357" y="116" font-size="26">+</text>
+<rect x="384" y="78" width="282" height="64" rx="10" fill="#14796d"/><text x="525" y="115" fill="white">Website · offline events</text>
+<text x="692" y="116" font-size="26">→</text>
+<rect x="719" y="78" width="282" height="64" rx="10" fill="#14796d"/><text x="860" y="115" fill="white">CSV / Excel connectors</text>
+<text x="860" y="170" font-size="22">↓</text>
+<rect x="49" y="184" width="282" height="64" rx="10" fill="#203954"/><text x="190" y="221" fill="white">React CRO workspace</text>
+<text x="357" y="222" font-size="26">→</text>
+<rect x="384" y="184" width="282" height="64" rx="10" fill="#203954"/><text x="525" y="221" fill="white">Human JWT + role</text>
+<text x="692" y="222" font-size="26">→</text>
+<rect x="719" y="184" width="282" height="64" rx="10" fill="#203954"/><text x="860" y="221" fill="white">Express backend APIs</text>
+<text x="860" y="276" font-size="22">↕</text>
+<rect x="49" y="290" width="282" height="64" rx="10" fill="#203954"/><text x="190" y="327" fill="white">External agent / MCP server</text>
+<text x="357" y="328" font-size="26">→</text>
+<rect x="384" y="290" width="282" height="64" rx="10" fill="#203954"/><text x="525" y="327" fill="white">Agent key + scoped JWT</text>
+<text x="692" y="328" font-size="26">→</text>
+<rect x="719" y="290" width="282" height="64" rx="10" fill="#203954"/><text x="860" y="327" fill="white">Agentic JSON layer</text>
+<text x="860" y="382" font-size="22">↕</text>
+<rect x="49" y="396" width="282" height="64" rx="10" fill="#14796d"/><text x="190" y="433" fill="white">Prompt layer / approved intents</text>
+<text x="357" y="434" font-size="26">↔</text>
+<text x="190" y="488" font-size="22">↕</text>
+<rect x="384" y="396" width="282" height="64" rx="10" fill="#14796d"/><text x="525" y="433" fill="white">Attribution engine</text>
+<text x="692" y="434" font-size="26">↔</text>
+<text x="525" y="488" font-size="22">↕</text>
+<rect x="719" y="396" width="282" height="64" rx="10" fill="#14796d"/><text x="860" y="433" fill="white">Lead scoring engine</text>
+<text x="860" y="488" font-size="22">↕</text>
+<rect x="49" y="502" width="282" height="64" rx="10" fill="#14796d"/><text x="190" y="539" fill="white">Investment planner</text>
+<text x="357" y="540" font-size="26">↔</text>
+<rect x="384" y="502" width="282" height="64" rx="10" fill="#14796d"/><text x="525" y="539" fill="white">PostgreSQL + Prisma</text>
+<text x="692" y="540" font-size="26">↔</text>
+<rect x="719" y="502" width="282" height="64" rx="10" fill="#14796d"/><text x="860" y="539" fill="white">HubSpot CRM integration</text>
+</svg>

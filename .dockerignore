@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+.env*
+.local
+.git
+test-results
+**/.env*
+**/*.log
+**/*.pem
+**/*.key
+docs/screenshots
+
+LeadMaxx-submission.zip

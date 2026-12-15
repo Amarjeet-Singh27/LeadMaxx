@@ -1,0 +1,7 @@
+.local
+dist
+frontend/dist
+node_modules
+test-results
+package-lock.json
+sample-data
